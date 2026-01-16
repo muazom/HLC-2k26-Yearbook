@@ -1,0 +1,131 @@
+:root {
+  --wine: #5E0B15;
+  --accent: #A14D5F;
+  --cream: #F8EDE3;
+  --text: #F8EDE3;
+  --shadow: rgba(0,0,0,0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, var(--wine), var(--accent));
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  text-align: center;
+  padding: 0 20px;
+}
+
+.landing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  animation: fadeInUp 1s ease forwards;
+}
+
+.landing p {
+  font-size: 1.5rem;
+  max-width: 700px;
+  line-height: 1.8;
+  margin-bottom: 50px;
+  text-shadow: 0 3px 15px rgba(0,0,0,0.3);
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+.enter-btn {
+  display: inline-block;
+  padding: 20px 60px;
+  background-color: rgba(255,255,255,0.1);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 1.25rem;
+  border-radius: 60px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 30px var(--shadow);
+  backdrop-filter: blur(8px);
+  animation: fadeInUp 2s ease forwards;
+}
+
+.enter-btn:hover {
+  transform: translateY(-7px) scale(1.05);
+  background-color: rgba(255,255,255,0.2);
+  box-shadow: 0 15px 45px var(--shadow);
+}
+
+/* Decorative circles for vibe */
+.decorative-circles span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  animation: floatCircles 20s linear infinite;
+}
+
+.decorative-circles span:nth-child(1) { width: 300px; height: 300px; top: -100px; left: -80px; animation-delay: 0s; }
+.decorative-circles span:nth-child(2) { width: 200px; height: 200px; bottom: -50px; right: -60px; animation-delay: 3s; }
+.decorative-circles span:nth-child(3) { width: 400px; height: 400px; top: 50%; left: 70%; transform: translate(-50%, -50%); animation-delay: 6s; }
+.decorative-circles span:nth-child(4) { width: 150px; height: 150px; bottom: 10%; left: 20%; animation-delay: 9s; }
+.decorative-circles span:nth-child(5) { width: 100px; height: 100px; top: 10%; right: 25%; animation-delay: 12s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatCircles {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-50px) scale(1.1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .landing h1 { font-size: 4rem; }
+  .landing p { font-size: 1.3rem; }
+  .enter-btn { padding: 18px 50px; font-size: 1.1rem; }
+}
+
+@media (max-width: 768px) {
+  .landing h1 { font-size: 3rem; }
+  .landing p { font-size: 1.1rem; }
+  .enter-btn { padding: 15px 40px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .landing h1 { font-size: 2.2rem; }
+  .landing p { font-size: 0.95rem; margin-bottom: 30px; }
+  .enter-btn { padding: 12px 35px; font-size: 0.95rem; }
+}

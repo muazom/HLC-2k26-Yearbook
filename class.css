@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Playfair+Display:wght@600&display=swap');
+
+:root {
+  --main-color: #5E0B15;  
+  --accent: #A14D5F;      
+  --bg-color: #F8EDE3;    
+  --text: #2E2E2E;
+  --cream: #F8EDE3;
+  --shadow: rgba(0,0,0,0.15);
+  --card-shadow: rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* Class Header */
+.class-header {
+  background: linear-gradient(135deg, var(--main-color), var(--accent));
+  color: var(--cream);
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 18px var(--shadow);
+  margin-bottom: 30px;
+}
+
+.class-header h2 {
+  font-size: 2.2rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.class-header p {
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+/* Student Grid */
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* Student Card */
+.student-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px var(--card-shadow);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 3px solid var(--accent);
+}
+
+.student-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--main-color);
+  margin-bottom: 5px;
+}
+
+.student-card p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.student-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px var(--card-shadow);
+}
+
+/* Button to Class Cards / Home */
+.btn {
+  display: inline-block;
+  padding: 15px 40px;
+  background-color: var(--main-color);
+  color: var(--cream);
+  border-radius: 50px;
+  font-weight: 500;
+  margin: 20px 0;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+  .class-header h2 {
+    font-size: 1.8rem;
+  }
+  .student-card img {
+    width: 100px;
+    height: 100px;
+  }
+}
